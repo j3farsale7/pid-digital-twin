@@ -1,0 +1,162 @@
+[
+ {
+  "n": 1,
+  "file": "pid.js",
+  "bug": "Derivative filter pole computed from the wrong time constant",
+  "unit": false,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 2,
+  "file": "pid.js",
+  "bug": "Back-calculation anti-windup with the wrong sign",
+  "unit": true,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 3,
+  "file": "pid.js",
+  "bug": "Clamping anti-windup tests the wrong direction",
+  "unit": true,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 4,
+  "file": "pid.js",
+  "bug": "Forward Euler integrator uses the current error (one sample early)",
+  "unit": false,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 5,
+  "file": "pid.js",
+  "bug": "Setpoint weight b ignored on the P term",
+  "unit": false,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 6,
+  "file": "pid.js",
+  "bug": "Lower actuator limit not applied",
+  "unit": false,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 7,
+  "file": "models.js",
+  "bug": "ZOH input matrix not scaled by the sample time",
+  "unit": true,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 8,
+  "file": "models.js",
+  "bug": "Twin dead time off by one sample",
+  "unit": true,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 9,
+  "file": "models.js",
+  "bug": "Wrong RK4 weight in the real plant integrator",
+  "unit": true,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 10,
+  "file": "linalg.js",
+  "bug": "Pade denominator built with the wrong signs (expm)",
+  "unit": true,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 11,
+  "file": "loop.js",
+  "bug": "Sensor quantiser truncates instead of rounding",
+  "unit": false,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 12,
+  "file": "metrics.js",
+  "bug": "Settling band fixed at 5 % instead of the requested band",
+  "unit": false,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 13,
+  "file": "metrics.js",
+  "bug": "Rise time measured from 5 % instead of 10 %",
+  "unit": false,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 14,
+  "file": "freq.js",
+  "bug": "Dead time adds phase lead instead of lag",
+  "unit": true,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 15,
+  "file": "freq.js",
+  "bug": "Integrator transfer function missing its pole at z = 1",
+  "unit": false,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 16,
+  "file": "observer.js",
+  "bug": "Filter gain used where the predictor gain is needed",
+  "unit": false,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 17,
+  "file": "autotune.js",
+  "bug": "Relay describing function off by a factor of two",
+  "unit": true,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 18,
+  "file": "ident.js",
+  "bug": "ARX regressor with the wrong sign on past outputs",
+  "unit": true,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 19,
+  "file": "rng.js",
+  "bug": "Box-Muller noise uses the other branch (breaks replay)",
+  "unit": false,
+  "diff": true,
+  "killed": true
+ },
+ {
+  "n": 20,
+  "file": "linalg.js",
+  "bug": "Householder reflection applied to the target with the wrong scale",
+  "unit": true,
+  "diff": true,
+  "killed": true
+ }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "pid-digital-twin",
+  "version": "1.0.0",
+  "description": "Browser digital twin of a DC motor and a heated room with a digital PID controller",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

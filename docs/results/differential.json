@@ -1,0 +1,103 @@
+{
+ "cases": 300,
+ "seed": 2026,
+ "checks": [
+  {
+   "check": "Plant output trace (every sample)",
+   "cases": 300,
+   "median": 1.0447704815162062e-15,
+   "worst": 4.1147042077305e-10,
+   "tol": 1e-07,
+   "ok": true
+  },
+  {
+   "check": "Measured output trace (noise, quantisation)",
+   "cases": 300,
+   "median": 0.0,
+   "worst": 4.121894966790382e-10,
+   "tol": 1e-07,
+   "ok": true
+  },
+  {
+   "check": "Controller output trace",
+   "cases": 300,
+   "median": 1.8809698901085354e-16,
+   "worst": 6.201463234515094e-09,
+   "tol": 1e-07,
+   "ok": true
+  },
+  {
+   "check": "Twin prediction trace",
+   "cases": 300,
+   "median": 3.1018081040517374e-14,
+   "worst": 3.1190302406717137e-10,
+   "tol": 1e-07,
+   "ok": true
+  },
+  {
+   "check": "ZOH matrices Ad, Bd, Ed",
+   "cases": 300,
+   "median": 8.168812848374785e-15,
+   "worst": 8.149037000748649e-14,
+   "tol": 1e-10,
+   "ok": true
+  },
+  {
+   "check": "Kalman observer gain L",
+   "cases": 176,
+   "median": 1.190074514628714e-15,
+   "worst": 2.9420580414587706e-13,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "Step metrics (11 per case)",
+   "cases": 300,
+   "median": 1.069407395398366e-14,
+   "worst": 8.638946422682874e-10,
+   "tol": 1e-07,
+   "ok": true
+  },
+  {
+   "check": "GM, PM, crossovers, Ms",
+   "cases": 300,
+   "median": 3.8634051063112287e-13,
+   "worst": 8.996060048511757e-10,
+   "tol": 1e-05,
+   "ok": true
+  },
+  {
+   "check": "Relay autotune trace, Ku, Tu",
+   "cases": 170,
+   "median": 1.2279693276059117e-13,
+   "worst": 3.4578293874573635e-12,
+   "tol": 1e-07,
+   "ok": true
+  },
+  {
+   "check": "PRBS experiment data on RK4 plant",
+   "cases": 145,
+   "median": 5.810504450103819e-14,
+   "worst": 3.4578021175167406e-12,
+   "tol": 1e-07,
+   "ok": true
+  },
+  {
+   "check": "ARX least squares parameters",
+   "cases": 145,
+   "median": 4.0467087875007833e-14,
+   "worst": 1.8129193841451868e-11,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "PRBS sequence",
+   "cases": 145,
+   "median": 0.0,
+   "worst": 0.0,
+   "tol": 0.0,
+   "ok": true
+  }
+ ],
+ "failures": 0
+}

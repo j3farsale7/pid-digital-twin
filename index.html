@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PID Digital Twin</title>
+<meta name="description" content="Browser digital twin of a DC motor and a heated room with a digital PID controller, live tuning, Bode margins, relay autotuning and system identification.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/ui/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>PID Digital Twin</h1>
+    <span class="sub">Digital PID controller, real plant and its twin, running live in your browser</span>
+  </div>
+  <label class="plant-pick">Plant
+    <select id="plant"></select>
+  </label>
+</header>
+
+<main>
+  <aside id="controls">
+    <section>
+      <h2>Controller</h2>
+      <div id="pid-sliders"></div>
+      <label class="row">Anti-windup
+        <select id="aw"><option value="backcalc">back-calculation</option><option value="clamp">clamping</option><option value="none">none</option></select>
+      </label>
+      <label class="row">Integrator
+        <select id="integ"><option value="forward">forward Euler</option><option value="backward">backward Euler</option><option value="tustin">Tustin</option></select>
+      </label>
+      <label class="row">Sample time
+        <select id="ts"></select>
+      </label>
+    </section>
+    <section>
+      <h2>Real plant and faults</h2>
+      <p class="hint">Changes here affect the simulated real plant only. The twin keeps its model, so the residual shows the mismatch.</p>
+      <div id="plant-sliders"></div>
+    </section>
+    <section>
+      <h2>Twin</h2>
+      <label class="row check"><input type="checkbox" id="observer" checked> Kalman observer keeps the twin locked to the plant</label>
+      <label class="row check"><input type="checkbox" id="use-ident" disabled> Use identified model for analysis</label>
+      <div id="twin-sliders"></div>
+    </section>
+  </aside>
+
+  <div id="cards">
+    <section class="card wide">
+      <div class="card-head">
+        <h2>Live twin</h2>
+        <div class="toolbar">
+          <button id="run">Pause</button>
+          <button id="reset">Reset</button>
+          <button id="dist"></button>
+          <span id="alarm" class="badge ok">twin agrees</span>
+        </div>
+      </div>
+      <div class="live">
+        <div class="anim"><canvas id="anim"></canvas><div id="readout" class="readout"></div></div>
+        <div class="live-plots">
+          <canvas id="live-y" class="plot tall"></canvas>
+          <canvas id="live-u" class="plot"></canvas>
+          <canvas id="live-r" class="plot"></canvas>
+        </div>
+      </div>
+      <div id="live-sliders" class="inline-sliders"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Step response</h2><span class="hint">real plant vs twin model, grey = previous settings</span></div>
+      <canvas id="step-y" class="plot tall"></canvas>
+      <canvas id="step-u" class="plot"></canvas>
+      <table id="metrics" class="metrics"></table>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Loop frequency response</h2><span class="hint">L = C(z) P(z) of the twin model</span></div>
+      <canvas id="bode-m" class="plot tall"></canvas>
+      <canvas id="bode-p" class="plot tall"></canvas>
+      <div id="margins" class="kpis"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Relay autotune</h2>
+        <div class="toolbar"><button id="tune">Run relay test on real plant</button></div>
+      </div>
+      <canvas id="relay" class="plot tall"></canvas>
+      <div id="tune-out"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>System identification</h2>
+        <div class="toolbar"><button id="ident">Run PRBS experiment</button></div>
+      </div>
+      <canvas id="ident-plot" class="plot tall"></canvas>
+      <div id="ident-out" class="hint">Excites the real plant with a pseudo random binary sequence and fits an ARX model by least squares (first half), then validates it on the second half.</div>
+    </section>
+  </div>
+</main>
+<footer>
+  Engine verified sample by sample against an independent Python reference model. Source and results on GitHub.
+</footer>
+<script type="module" src="src/ui/app.js"></script>
+</body>
+</html>
